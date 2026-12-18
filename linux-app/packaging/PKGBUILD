@@ -1,0 +1,17 @@
+# Maintainer: Infinitek
+pkgname=audio-share-client
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Native Linux client for Audio Share"
+arch=('aarch64')
+url="https://github.com/mkckr0/audio-share"
+license=('Apache-2.0')
+depends=('glibc' 'gcc-libs' 'alsa-lib')
+source=('audio-share-client' 'README.md')
+sha256sums=('f863317574acfae21045bd57c4ea5ce2547d602be8851b7f1d794436c1cad07c'
+            '10977433a88ba13f60bc355d30501a74caa59a09d7c51f0178cf862a4678a1ed')
+
+package() {
+    install -Dm755 "$srcdir/audio-share-client" "$pkgdir/usr/bin/audio-share-client"
+    install -Dm644 "$srcdir/README.md" "$pkgdir/usr/share/doc/$pkgname/README.md"
+}

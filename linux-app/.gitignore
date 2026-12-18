@@ -1,0 +1,4 @@
+build*/
+gui/audio-share-gui
+*.pkg.tar.zst
+*.raw

@@ -1,0 +1,19 @@
+# Maintainer: Infinitek
+pkgname=audio-share-gui
+pkgver=0.2.0
+pkgrel=1
+pkgdesc="GTK4/libadwaita GUI client for Audio Share"
+arch=('aarch64')
+url="https://github.com/mkckr0/audio-share"
+license=('Apache-2.0')
+depends=('glibc' 'gcc-libs' 'gtk4' 'libadwaita' 'alsa-lib')
+source=('audio-share-gui' 'audio-share.desktop' 'audio-share.svg')
+sha256sums=('f5d38add87d57a401394b59faa7eb2d808035515891f97015d4d3d466f42a2a5'
+            '16cefa41ed6bda2676bb9c4d1ef22e8cc2ab6d11c33aaeee3b1e1e3850124aca'
+            '961172551e083696bf0b9266b164d7492644d7e2acc9b7c7694cf963c35344e8')
+
+package() {
+    install -Dm755 "$srcdir/audio-share-gui" "$pkgdir/usr/bin/audio-share-gui"
+    install -Dm644 "$srcdir/audio-share.desktop" "$pkgdir/usr/share/applications/audio-share.desktop"
+    install -Dm644 "$srcdir/audio-share.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/audio-share.svg"
+}

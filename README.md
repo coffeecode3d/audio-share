@@ -34,6 +34,8 @@
 
 Audio Share can share Windows/Linux computer's audio to Android phone over network, so your phone becomes the speaker of computer. (You needn't buy a new speaker😄.)
 
+This fork adds **mobile Linux** support: [`linux-app/`](linux-app/README.md) contains a native GTK4/libadwaita client (GUI + CLI) for Linux phones, built and tested on Arch Linux ARM (aarch64). It speaks the same protocol as the Android app and works with the unmodified server.
+
 
 ## Screenshots
 
@@ -213,6 +215,12 @@ Turns off or ignore battery optimizations can let it work.
     - Run `cmake --preset linux-Release` to configure.
     - Run `cmake --build --preset linux-Release` to build. The `as-cmd` is located at `out/install/linux-Release/bin/as-cmd`.
     - For Windows, replace `linux` to `windows` in previous two steps.
+
+- Linux App (mobile Linux client)
+    - A C++17 compiler and CMake are enough for the CLI player. The GUI additionally needs GTK4 and libadwaita development headers.
+    - CLI: `cmake -S linux-app -B linux-app/build && cmake --build linux-app/build`
+    - GUI: `make -C linux-app/gui && sudo make -C linux-app/gui install`
+    - Arch Linux ARM packages are built from `linux-app/packaging*/PKGBUILD`.
 
 ## Star History
 

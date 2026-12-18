@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Audio Share
+Comment=Listen to audio streamed from an Audio Share server
+Exec=audio-share-gui
+Icon=audio-share
+Terminal=false
+Type=Application
+Categories=AudioVideo;Audio;Player;Network;
+Keywords=audio;stream;share;music;
+StartupNotify=true
